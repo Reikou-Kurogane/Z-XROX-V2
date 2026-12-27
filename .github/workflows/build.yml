@@ -1,4 +1,4 @@
-name: Z-XROX
+name: Z-XROX 
 on:
   workflow_dispatch:
 
@@ -11,15 +11,18 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
       - name: Ekstrak dan Build
         run: |
           unzip -o *.zip -d project
-          cd project
-          if [ ! -f gradlew ]; then cd */; fi
+          cd project/ZXROX
+          gradle wrapper --gradle-version 8.7
           chmod +x gradlew
           ./gradlew assembleDebug
           find . -name "*.apk" -exec cp {} $GITHUB_WORKSPACE/ \;
       - uses: actions/upload-artifact@v4
         with:
-          name: Z-XROX
+          name: Z-XROX 
           path: "*.apk"
